@@ -1,0 +1,536 @@
+/* ==========================================================================
+   Vinkällaren · grund
+   ========================================================================== */
+
+:root {
+  /* Palett */
+  --ink: #0e0b09;
+  --ink-2: #14100d;
+  --ink-3: #1b1612;
+  --gold: #c9a45c;
+  --gold-light: #e0c486;
+  --gold-deep: #a5833f;
+  --cream: #ede6da;
+  --wine: #541d26;
+  --wine-deep: #2b0e13;
+
+  --cream-80: rgba(237, 230, 218, 0.8);
+  --cream-60: rgba(237, 230, 218, 0.6);
+  --cream-40: rgba(237, 230, 218, 0.4);
+  --gold-40: rgba(201, 164, 92, 0.4);
+  --gold-20: rgba(201, 164, 92, 0.2);
+  --gold-10: rgba(201, 164, 92, 0.1);
+
+  --gold-sheen: linear-gradient(120deg, #e2c787 0%, #c9a45c 42%, #a8853f 100%);
+
+  /* Typografi */
+  --font-display: 'Instrument Serif', 'Times New Roman', serif;
+  --font-body: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+  --font-script: 'Rouge Script', cursive;
+
+  /* Rytm */
+  --container: 1320px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --section: clamp(5rem, 11vw, 10rem);
+  --header-h: 92px;
+
+  /* Rörelse: samma tider och kurvor överallt */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur: 0.6s; /* all hover och val */
+  --dur-reveal: 1.2s; /* innehåll som tonar in */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Fint filmkorn över hela sidan, ger fotona och de mörka ytorna en analog känsla */
+body::after {
+  content: '';
+  position: fixed;
+  inset: -50%;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: var(--wine);
+  color: var(--cream);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   Typografi
+   -------------------------------------------------------------------------- */
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.015em;
+  color: var(--cream);
+}
+
+.display em,
+.heading em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 4.6vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+
+.script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  color: var(--gold);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.lead {
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  line-height: 1.7;
+  color: var(--cream-80);
+  max-width: 34em;
+}
+
+.muted {
+  color: var(--cream-60);
+}
+
+/* --------------------------------------------------------------------------
+   Layout-hjälpare
+   -------------------------------------------------------------------------- */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section);
+  position: relative;
+}
+
+.rule {
+  display: block;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-40) 18%, var(--gold-40) 82%, transparent);
+}
+
+.ornament {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--gold);
+}
+
+.ornament__line {
+  width: 56px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+/* --------------------------------------------------------------------------
+   Knappar
+   -------------------------------------------------------------------------- */
+
+.btn {
+  --pad-y: 1.05rem;
+  --pad-x: 2.2rem;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  padding: var(--pad-y) var(--pad-x);
+  border: 0;
+  background: none;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.74rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+
+.btn--gold {
+  color: var(--ink);
+  background: var(--gold-sheen);
+}
+
+/* Ljusglans som drar över knappen vid hover */
+.btn--gold::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 244, 214, 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.9s var(--ease-out);
+}
+
+.btn--gold:hover::after {
+  transform: translateX(120%);
+}
+
+.btn--outline {
+  color: var(--cream);
+  border: 1px solid var(--gold-40);
+}
+
+.btn--outline::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.btn--outline:hover,
+.btn--outline.is-active {
+  color: var(--ink);
+  border-color: var(--gold);
+}
+
+.btn--outline:hover::before,
+.btn--outline.is-active::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.btn__arrow {
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  position: relative;
+  transition: width var(--dur) var(--ease-out);
+}
+
+.btn__arrow::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  border-top: 1px solid currentColor;
+  border-right: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.btn:hover .btn__arrow,
+.text-link:hover .btn__arrow {
+  width: 34px;
+}
+
+/* Kursiv textlänk med pil, som "Se menyn" i skissen */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding-block: 0.4rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--cream);
+  position: relative;
+  cursor: pointer;
+  transition: color var(--dur) var(--ease);
+}
+
+.text-link::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--gold-40);
+}
+
+.text-link .btn__arrow {
+  color: var(--gold);
+}
+
+/* ==========================================================================
+   HOVER-SYSTEMET
+   En regel per typ av element, samma överallt på sidan:
+
+   1. Textlänkar (nav, topprad, sidfot, menyns sidomeny, textlänk med pil,
+      klickbara rader):  texten blir guld + en guldlinje ritas från vänster.
+      Finns en pil växer den. Aktiv sida/sektion = linjen syns, texten ljus.
+   2. Knappar:  guldknapp = ljusglans sveper från vänster.
+                kantknapp = guld fyller från vänster.
+   3. Valbara kontroller (datum, tider, tillfällen, +/-):
+      hover = guldkant, vald = guldfyllning med mörk text (som guldknappen).
+   4. Allt som inte går att klicka på (bilder, rätter, siffror) har ingen hover.
+   ========================================================================== */
+
+.link-line,
+.text-link {
+  position: relative;
+}
+
+.link-line::after,
+.text-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.3em;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.text-link::after {
+  bottom: 0;
+}
+
+.link-line {
+  transition: color var(--dur) var(--ease);
+}
+
+a:hover > .link-line,
+a:focus-visible > .link-line,
+a.link-line:hover,
+a.link-line:focus-visible,
+.text-link:hover,
+.text-link:focus-visible {
+  color: var(--gold);
+}
+
+a:hover > .link-line::after,
+a:focus-visible > .link-line::after,
+a.link-line:hover::after,
+a.link-line:focus-visible::after,
+.is-active > .link-line::after,
+.link-line.is-active::after,
+.text-link:hover::after,
+.text-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Valbara kontroller */
+.control {
+  border: 1px solid var(--gold-10);
+  background: none;
+  color: var(--cream);
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.control:hover:not(:disabled) {
+  border-color: var(--gold-40);
+}
+
+.control.is-selected {
+  border-color: var(--gold);
+  background: var(--gold-sheen);
+  color: var(--ink);
+}
+
+.control:disabled {
+  cursor: not-allowed;
+  color: var(--cream-40);
+}
+
+/* --------------------------------------------------------------------------
+   Bild med guldram (komponenten Figure). Ingen hover: bilder är inte klickbara.
+   -------------------------------------------------------------------------- */
+
+.frame {
+  margin: 0;
+  position: relative;
+}
+
+.frame__media {
+  position: relative;
+}
+
+/* Tunn guldram förskjuten bakom bilden */
+.frame__media::before {
+  content: '';
+  position: absolute;
+  inset: -16px 16px 16px -16px;
+  border: 1px solid var(--gold-20);
+  pointer-events: none;
+}
+
+.frame__img {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink-3);
+}
+
+.frame__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.9) saturate(0.95);
+}
+
+.frame__caption {
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 1.6rem;
+  font-size: 0.95rem;
+  color: var(--cream-60);
+  max-width: 30em;
+}
+
+.frame__caption strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.6rem;
+  line-height: 1.2;
+  color: var(--cream);
+}
+
+.frame__num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--gold);
+  padding-top: 0.45rem;
+}
+
+/* --------------------------------------------------------------------------
+   Rörelse
+   -------------------------------------------------------------------------- */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity var(--dur-reveal) var(--ease-out) var(--delay, 0ms),
+    transform var(--dur-reveal) var(--ease-out) var(--delay, 0ms);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+.page {
+  animation: page-in 0.9s var(--ease-out) both;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

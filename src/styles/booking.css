@@ -1,0 +1,481 @@
+/* ==========================================================================
+   Boka bord
+   ========================================================================== */
+
+.booking {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  min-height: 100vh;
+}
+
+/* ---------- Vänsterpanel ---------- */
+
+.booking__aside {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  overflow: hidden;
+}
+
+.booking__media {
+  position: absolute;
+  inset: 0;
+  background: url('/images/og-image.jpg') 50% center / cover no-repeat;
+  animation: slow-zoom 24s var(--ease) both;
+}
+
+.booking__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(14, 11, 9, 0.8) 0%, rgba(14, 11, 9, 0.3) 30%, rgba(14, 11, 9, 0.55) 55%, rgba(14, 11, 9, 0.9) 88%, var(--ink) 100%),
+    linear-gradient(270deg, var(--ink) 0%, transparent 18%);
+}
+
+.booking__info {
+  position: relative;
+  width: 100%;
+  padding: calc(var(--header-h) + var(--topbar-h) + 2rem) clamp(1.5rem, 4vw, 4rem) clamp(2rem, 4vw, 3.5rem);
+}
+
+.booking__script {
+  font-size: clamp(2.6rem, 4vw, 3.4rem);
+}
+
+.booking__title {
+  font-size: clamp(3.6rem, 7vw, 6.5rem);
+  margin-top: 0.25rem;
+}
+
+.booking__lead {
+  margin-top: 1.5rem;
+  max-width: 28em;
+  font-size: 0.98rem;
+  color: var(--cream-80);
+}
+
+.booking__hours {
+  margin-top: 2.5rem;
+  max-width: 380px;
+  scroll-margin-top: 110px;
+}
+
+.booking__hours .eyebrow {
+  margin-bottom: 0.75rem;
+}
+
+.booking__kitchen {
+  margin-top: 0.85rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--cream-60);
+}
+
+.booking__contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 2rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--gold-20);
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--cream-60);
+}
+
+/* Panelen står still medan formuläret scrollas, men bara när hela innehållet ryms på höjden */
+@media (min-width: 961px) and (min-height: 940px) {
+  .booking__aside {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    align-items: flex-end;
+  }
+}
+
+/* ---------- Formulär ---------- */
+
+.booking__main {
+  padding: calc(var(--header-h) + var(--topbar-h) + 3rem) clamp(1.5rem, 6vw, 6rem) clamp(4rem, 8vw, 6rem);
+}
+
+.book-form {
+  max-width: 720px;
+}
+
+.step {
+  margin: 0;
+  padding: 0 0 2.75rem;
+  border: 0;
+  min-width: 0;
+}
+
+.step + .step {
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--gold-10);
+}
+
+.step__legend {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 1.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.6vw, 2.2rem);
+  line-height: 1.1;
+}
+
+.step__num {
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+  transform: translateY(-0.3em);
+}
+
+/* Gäster */
+.guests {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--gold-20);
+}
+
+.guests__btn {
+  width: 60px;
+  height: 64px;
+  border-color: transparent;
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--gold);
+}
+
+.guests__btn:disabled {
+  opacity: 0.4;
+}
+
+.guests__value {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.6rem;
+  min-width: 150px;
+  height: 64px;
+  line-height: 64px;
+  border-inline: 1px solid var(--gold-20);
+  font-family: var(--font-display);
+  font-size: 2rem;
+}
+
+.guests__value span {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cream-60);
+}
+
+/* Datum */
+.days {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.75rem;
+  margin-inline: -2px;
+  padding-inline: 2px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-20) transparent;
+}
+
+.day {
+  flex: 0 0 74px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.9rem 0 0.8rem;
+  scroll-snap-align: start;
+}
+
+.day__weekday,
+.day__month {
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream-60);
+}
+
+.day__num {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  line-height: 1.1;
+}
+
+.day.is-selected .day__weekday,
+.day.is-selected .day__month {
+  color: rgba(14, 11, 9, 0.7);
+}
+
+.day:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.day:disabled .day__num {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+/* Tider */
+.slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 0.5rem;
+}
+
+.slot {
+  position: relative;
+  padding: 0.95rem 0;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.slot:disabled {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.slot__full {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  font-family: var(--font-body);
+  font-size: 0.5rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: none;
+}
+
+/* Tillfälle */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  padding: 0.7rem 1.2rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+/* Fält med svävande etikett */
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem 2rem;
+}
+
+.field {
+  position: relative;
+  display: block;
+  padding-top: 1.2rem;
+}
+
+.field--wide {
+  grid-column: 1 / -1;
+}
+
+.field__input {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0 0.7rem;
+  border: 0;
+  border-bottom: 1px solid var(--gold-20);
+  border-radius: 0;
+  background: none;
+  font-size: 1.05rem;
+  color: var(--cream);
+  outline: none;
+  resize: vertical;
+  transition: border-color 0.4s var(--ease);
+}
+
+.field__input:focus {
+  border-bottom-color: var(--gold);
+}
+
+.field__label {
+  position: absolute;
+  left: 0;
+  top: 1.85rem;
+  font-size: 1rem;
+  color: var(--cream-60);
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform 0.45s var(--ease-out), color 0.45s var(--ease);
+}
+
+.field__input:focus + .field__label,
+.field__input:not(:placeholder-shown) + .field__label {
+  transform: translateY(-1.65rem) scale(0.72);
+  color: var(--gold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.field__error {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: #e08b8b;
+}
+
+.step__legend .field__error {
+  margin: 0 0 0 auto;
+}
+
+.field.has-error .field__input {
+  border-bottom-color: #b45a5a;
+}
+
+/* Sammanfattning och knapp */
+.book-form__footer {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--gold-40);
+  background: linear-gradient(180deg, rgba(14, 11, 9, 0.85), var(--ink) 40%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.book-form__summary {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--cream-80);
+}
+
+.book-form__summary::first-letter {
+  text-transform: uppercase;
+}
+
+/* ---------- Bekräftelse ---------- */
+
+.confirm {
+  max-width: 640px;
+  padding-top: clamp(1rem, 6vh, 5rem);
+  animation: fade-up 1.2s var(--ease-out) both;
+}
+
+.confirm__script {
+  margin-top: 2rem;
+  font-size: clamp(2.8rem, 5vw, 4rem);
+}
+
+.confirm__title {
+  margin-top: 0.5rem;
+  font-size: clamp(3rem, 6vw, 5.25rem);
+}
+
+.confirm__details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem 2rem;
+  margin: 3rem 0 0;
+  padding-block: 2rem;
+  border-block: 1px solid var(--gold-20);
+}
+
+.confirm__details dd {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.confirm__details dd::first-letter {
+  text-transform: uppercase;
+}
+
+.confirm__text {
+  margin-top: 2rem;
+  color: var(--cream-80);
+}
+
+.confirm__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  margin-top: 2.5rem;
+}
+
+.confirm__actions .text-link {
+  border: 0;
+  background: none;
+}
+
+/* ---------- Responsivt ---------- */
+
+@media (max-width: 960px) {
+  .booking {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .booking__aside {
+    position: relative;
+    height: auto;
+    min-height: 0;
+  }
+  .booking__main {
+    padding-top: 3rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .book-form__footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .guests__value {
+    min-width: 120px;
+  }
+}
+
+/* legend i fieldset hamnar annars ovanför fieldsetets padding, vilket ger stora glapp */
+.step__legend {
+  float: left;
+}
+
+.step__legend + * {
+  clear: both;
+}
+
+/* På mobil blir den fasta raden för hög och täcker formuläret: låt den ligga sist i flödet */
+@media (max-width: 560px) {
+  .book-form__footer {
+    position: static;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

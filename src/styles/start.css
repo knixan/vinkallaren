@@ -1,0 +1,591 @@
+/* ==========================================================================
+   Startsidan
+   ========================================================================== */
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  min-height: max(100svh, 700px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  background: url('/images/hero.jpg') 68% center / cover no-repeat;
+  animation: slow-zoom 26s var(--ease) both;
+  /* Dra ner det röda något och värm upp, så att fotot matchar resten av sidan */
+  filter: saturate(0.92) sepia(0.08);
+}
+
+.hero__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--ink) 0%, rgba(14, 11, 9, 0.92) 22%, rgba(14, 11, 9, 0.55) 48%, rgba(14, 11, 9, 0.05) 75%),
+    linear-gradient(180deg, rgba(14, 11, 9, 0.7) 0%, transparent 22%, transparent 62%, var(--ink) 100%);
+}
+
+.hero__content {
+  position: relative;
+  padding-top: calc(var(--header-h) + var(--topbar-h) + 4rem);
+  padding-bottom: clamp(3rem, 8vh, 6rem);
+}
+
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-bottom: 2.25rem;
+  animation: fade-up 1.2s var(--ease-out) 0.2s both;
+}
+
+.hero__eyebrow-line {
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.hero__title {
+  font-size: clamp(3.6rem, 8.6vw, 8.4rem);
+  max-width: 11ch;
+}
+
+.hero__line {
+  display: block;
+  animation: fade-up 1.4s var(--ease-out) both;
+  animation-delay: calc(0.35s + var(--i) * 0.14s);
+}
+
+.hero__line em {
+  padding-right: 0.05em;
+}
+
+.hero__lead {
+  margin-top: 2rem;
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  animation: fade-up 1.4s var(--ease-out) 0.7s both;
+}
+
+.hero__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.75rem;
+  margin-top: 2.75rem;
+  animation: fade-up 1.4s var(--ease-out) 0.85s both;
+}
+
+.hero__meta {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-bottom: 2.5rem;
+  animation: fade-in 1.6s var(--ease) 1.2s both;
+}
+
+.hero__meta::before {
+  content: '';
+  position: absolute;
+  top: -1.75rem;
+  left: var(--gutter);
+  right: var(--gutter);
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold-40), var(--gold-10) 60%, transparent);
+}
+
+.hero__meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+  color: var(--cream-80);
+}
+
+.hero__meta-item .eyebrow {
+  font-size: 0.62rem;
+}
+
+.hero__scroll {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--cream-60);
+}
+
+.hero__scroll i {
+  position: relative;
+  width: 1px;
+  height: 56px;
+  background: var(--gold-20);
+  overflow: hidden;
+}
+
+.hero__scroll i::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 40%;
+  background: var(--gold);
+  animation: scroll-line 2.4s var(--ease) infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes scroll-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(260%);
+  }
+}
+
+@media (max-width: 720px) {
+  .hero__media {
+    background-position: 74% center;
+  }
+  .hero__shade {
+    background:
+      linear-gradient(180deg, rgba(14, 11, 9, 0.55) 0%, rgba(14, 11, 9, 0.35) 30%, rgba(14, 11, 9, 0.88) 62%, var(--ink) 100%);
+  }
+  .hero__scroll {
+    display: none;
+  }
+  .hero__meta {
+    gap: 2rem;
+  }
+}
+
+/* ---------- En smakupplevelse att minnas ---------- */
+
+.experience__head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: clamp(4rem, 8vw, 7rem);
+}
+
+.experience__title {
+  margin-top: 2rem;
+  font-size: clamp(3.4rem, 8vw, 7.25rem);
+  line-height: 1.05;
+  /* Rouge Script har långa svansar: ge dem luft */
+  padding-inline: 0.2em;
+  text-shadow: 0 0 60px rgba(201, 164, 92, 0.18);
+}
+
+.experience__lead {
+  margin-top: 1.75rem;
+  text-align: center;
+}
+
+.experience__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto auto;
+  column-gap: var(--gutter);
+  row-gap: 4rem;
+}
+
+.experience__plate {
+  grid-column: 1 / span 7;
+  grid-row: 1 / span 2;
+}
+
+.experience__glasses {
+  grid-column: 9 / span 4;
+  grid-row: 1;
+  margin-top: clamp(3rem, 9vw, 9rem);
+}
+
+.experience__note {
+  grid-column: 9 / span 4;
+  grid-row: 2;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.75rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--gold-20);
+}
+
+.experience__quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  line-height: 1.3;
+  color: var(--cream);
+}
+
+@media (max-width: 860px) {
+  .experience__grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 4.5rem;
+  }
+  .experience__plate,
+  .experience__glasses,
+  .experience__note {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 0;
+  }
+  .experience__glasses {
+    width: 82%;
+    justify-self: end;
+  }
+}
+
+/* ---------- Tre sätt ---------- */
+
+.ways {
+  background: linear-gradient(180deg, var(--ink), var(--ink-2) 40%, var(--ink));
+}
+
+.ways__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.ways__head .heading {
+  max-width: 12ch;
+  text-align: right;
+}
+
+.ways__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--gold-20);
+}
+
+.ways__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1.1fr) minmax(0, 1.4fr) auto;
+  align-items: center;
+  gap: 2rem;
+  padding: clamp(1.75rem, 3vw, 2.75rem) 1.5rem;
+  border-top: 1px solid var(--gold-20);
+}
+
+/* Hover: samma språk som textlänkar, guldlinje som ritas från vänster */
+.ways__row::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.ways__row:hover::after,
+.ways__row:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.ways__num {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.4rem;
+  color: var(--gold);
+}
+
+.ways__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  line-height: 1;
+  transition: color var(--dur) var(--ease);
+}
+
+.ways__row:hover .ways__title,
+.ways__row:focus-visible .ways__title {
+  color: var(--gold);
+}
+
+.ways__text {
+  color: var(--cream-60);
+  font-size: 1rem;
+  max-width: 30em;
+}
+
+.ways__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.ways__row:hover .btn__arrow,
+.ways__row:focus-visible .btn__arrow {
+  width: 34px;
+}
+
+@media (max-width: 900px) {
+  .ways__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ways__head .heading {
+    text-align: left;
+  }
+  .ways__row {
+    grid-template-columns: 3rem 1fr;
+    gap: 0.9rem 1rem;
+    padding-inline: 0.25rem;
+  }
+  .ways__text,
+  .ways__cta {
+    grid-column: 2;
+  }
+}
+
+/* ---------- Från köket i kväll ---------- */
+
+.tonight__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(3rem, 8vw, 8rem);
+  align-items: start;
+}
+
+.tonight__intro {
+  position: sticky;
+  top: calc(var(--header-h) + 2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.75rem;
+}
+
+.tonight__intro .btn {
+  margin-top: 0.75rem;
+}
+
+.dish {
+  padding-block: 1.9rem;
+  border-bottom: 1px solid var(--gold-10);
+}
+
+.dish:first-child {
+  padding-top: 0.5rem;
+}
+
+.dish__row {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.dish__name {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.55rem, 2.3vw, 2rem);
+  line-height: 1.15;
+}
+
+.dish__dots {
+  flex: 1;
+  min-width: 2rem;
+  border-bottom: 1px dotted var(--gold-40);
+  transform: translateY(-0.3em);
+}
+
+.dish__price {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--gold);
+  font-variant-numeric: lining-nums;
+}
+
+.dish__note {
+  margin-top: 0.45rem;
+  color: var(--cream-60);
+  font-size: 0.98rem;
+}
+
+@media (max-width: 860px) {
+  .tonight__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tonight__intro {
+    position: static;
+  }
+}
+
+/* ---------- Citat på vinrött ---------- */
+
+.quote-band {
+  position: relative;
+  padding-block: clamp(6rem, 12vw, 11rem);
+  background:
+    radial-gradient(90% 120% at 15% 0%, rgba(201, 164, 92, 0.09), transparent 55%),
+    radial-gradient(120% 120% at 100% 100%, var(--wine-deep), transparent 60%),
+    var(--wine);
+  text-align: center;
+  overflow: hidden;
+}
+
+.quote-band::before,
+.quote-band::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-40), transparent);
+}
+
+.quote-band::before {
+  top: 14px;
+}
+
+.quote-band::after {
+  bottom: 14px;
+}
+
+.quote-band__inner {
+  position: relative;
+  max-width: 980px;
+  margin-inline: auto;
+}
+
+.quote-band__mark {
+  display: block;
+  height: 0.5em;
+  font-family: var(--font-display);
+  font-size: clamp(7rem, 14vw, 12rem);
+  line-height: 1;
+  color: var(--gold);
+  opacity: 0.5;
+}
+
+.quote-band__text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(2rem, 4.2vw, 3.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+}
+
+.quote-band__by {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2.75rem;
+}
+
+.quote-band__by .script {
+  font-size: 2.6rem;
+}
+
+/* ---------- Boka ---------- */
+
+.invite {
+  position: relative;
+  min-height: clamp(560px, 86vh, 820px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.invite__media {
+  position: absolute;
+  inset: 0;
+  background: url('/images/table-for-two.jpg') 35% center / cover no-repeat;
+}
+
+.invite__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(270deg, var(--ink) 0%, rgba(14, 11, 9, 0.9) 30%, rgba(14, 11, 9, 0.35) 62%, rgba(14, 11, 9, 0.15) 100%),
+    linear-gradient(180deg, var(--ink) 0%, transparent 18%, transparent 82%, var(--ink) 100%);
+}
+
+.invite__content {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.invite__content > div {
+  max-width: 520px;
+}
+
+.invite__script {
+  font-size: clamp(2.6rem, 4.5vw, 3.6rem);
+  margin-bottom: 0.75rem;
+}
+
+.invite__title {
+  font-size: clamp(2.8rem, 5.4vw, 5rem);
+}
+
+.invite__lead {
+  margin-top: 1.75rem;
+}
+
+.invite__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  margin-top: 2.5rem;
+}
+
+.invite__phone {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--cream-60);
+}
+
+@media (max-width: 720px) {
+  .invite {
+    align-items: flex-end;
+    padding-bottom: 4rem;
+  }
+  .invite__shade {
+    background: linear-gradient(180deg, var(--ink) 0%, rgba(14, 11, 9, 0.4) 25%, rgba(14, 11, 9, 0.85) 60%, var(--ink) 100%);
+  }
+}

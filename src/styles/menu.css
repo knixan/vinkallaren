@@ -1,0 +1,460 @@
+/* ==========================================================================
+   Menysidan
+   ========================================================================== */
+
+.menu {
+  padding-top: clamp(3rem, 6vw, 5rem);
+}
+
+.menu__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 8fr);
+  gap: clamp(3rem, 7vw, 7rem);
+  align-items: start;
+}
+
+/* ---------- Sidomeny ---------- */
+
+.menu__aside {
+  position: sticky;
+  top: calc(var(--header-h) + 2.5rem);
+}
+
+.menu__nav {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--gold-20);
+}
+
+.menu__nav-link {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.75rem 0 0.75rem 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--cream-60);
+  transition: color var(--dur) var(--ease);
+}
+
+.menu__nav-link.is-active {
+  color: var(--cream);
+}
+
+.menu__nav-num {
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+}
+
+.menu__aside-note {
+  margin-top: 2.5rem;
+  padding-left: 1.5rem;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--cream-40);
+  max-width: 22em;
+}
+
+/* ---------- Kategori ---------- */
+
+.menu-section {
+  scroll-margin-top: 110px;
+}
+
+.menu-section + .menu-section {
+  margin-top: clamp(4.5rem, 9vw, 7.5rem);
+}
+
+.menu-section__head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--gold-40);
+}
+
+.menu-section__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 4.4vw, 3.75rem);
+  line-height: 1;
+}
+
+.menu-section__script {
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+}
+
+.menu-section__items .dish:first-child {
+  padding-top: 1.9rem;
+}
+
+.dish__tag {
+  display: inline-block;
+  margin-left: 0.9rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--gold-20);
+  font-family: var(--font-body);
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  vertical-align: middle;
+  transform: translateY(-0.15em);
+}
+
+/* ---------- Provningsmeny ---------- */
+
+.tasting {
+  margin-block: clamp(5rem, 10vw, 8rem);
+  padding: 14px;
+  background:
+    radial-gradient(100% 140% at 0% 0%, rgba(201, 164, 92, 0.1), transparent 50%),
+    radial-gradient(100% 100% at 100% 100%, var(--wine-deep), transparent 70%),
+    var(--wine);
+}
+
+.tasting__frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: clamp(3rem, 7vw, 5.5rem) clamp(1.5rem, 5vw, 4rem);
+  border: 1px solid var(--gold-40);
+  outline: 1px solid var(--gold-10);
+  outline-offset: -8px;
+}
+
+.tasting__title {
+  margin-top: 1.5rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 4.6vw, 4rem);
+  line-height: 1.05;
+}
+
+.tasting__script {
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  margin-top: 0.5rem;
+}
+
+.tasting__text {
+  margin-top: 1.5rem;
+  max-width: 30em;
+  color: var(--cream-80);
+}
+
+.tasting__prices {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 3.5rem);
+  margin-block: 2.5rem 2.75rem;
+}
+
+.tasting__prices > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tasting__price {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 4vw, 3.4rem);
+  line-height: 1;
+  color: var(--cream);
+}
+
+.tasting__divider {
+  width: 1px;
+  height: 64px;
+  background: var(--gold-40);
+}
+
+/* ---------- Vin ---------- */
+
+.wine__legend,
+.wine__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.5rem 5.5rem;
+  gap: 1rem;
+  align-items: baseline;
+}
+
+.wine__legend {
+  padding-top: 1.25rem;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--cream-40);
+}
+
+.wine__legend span,
+.wine__price {
+  text-align: right;
+}
+
+.wine__group {
+  margin-top: 2.25rem;
+}
+
+.wine__group-title {
+  padding-bottom: 0.5rem;
+}
+
+.wine__row {
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--gold-10);
+}
+
+.wine__name {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.1vw, 1.8rem);
+  line-height: 1.2;
+}
+
+.wine__year {
+  font-style: italic;
+  color: var(--gold);
+  font-size: 0.8em;
+  margin-left: 0.35rem;
+}
+
+.wine__origin {
+  margin-top: 0.2rem;
+  font-size: 0.92rem;
+  color: var(--cream-60);
+}
+
+.wine__price {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--gold);
+}
+
+.wine__more {
+  margin-top: 3rem;
+  padding-left: 1.5rem;
+  border-left: 1px solid var(--gold);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1.5;
+  color: var(--cream-80);
+  max-width: 34em;
+}
+
+/* ---------- Responsivt ---------- */
+
+@media (max-width: 960px) {
+  .menu__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+  /* Sidomenyn blir en vågrät, klistrig rad */
+  .menu__aside {
+    top: 74px;
+    z-index: 10;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0.5rem var(--gutter);
+    background: rgba(14, 11, 9, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--gold-10);
+  }
+  .menu__nav {
+    flex-direction: row;
+    overflow-x: auto;
+    border-left: 0;
+    gap: 1.5rem;
+    scrollbar-width: none;
+  }
+  .menu__nav::-webkit-scrollbar {
+    display: none;
+  }
+  .menu__nav-link {
+    flex-shrink: 0;
+    padding: 0.6rem 0;
+    font-size: 1.15rem;
+  }
+  .menu__nav-num,
+  .menu__aside-note {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .wine__legend,
+  .wine__row {
+    grid-template-columns: minmax(0, 1fr) 3.5rem 3.5rem;
+  }
+  .dish__tag {
+    display: none;
+  }
+}
+
+/* ---------- Matbaren, afterwork, avhämtning ---------- */
+
+.menu-section__intro {
+  margin-top: 1.5rem;
+  max-width: 36em;
+  color: var(--cream-80);
+}
+
+.offer {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 5fr);
+  border-block: 1px solid var(--gold-40);
+  background: linear-gradient(90deg, rgba(84, 29, 38, 0.5), rgba(84, 29, 38, 0.12) 60%, transparent);
+}
+
+.offer__time {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: clamp(2rem, 4vw, 3rem);
+  border-right: 1px solid var(--gold-20);
+}
+
+.offer__hours {
+  font-family: var(--font-display);
+  font-size: clamp(3.2rem, 6vw, 5rem);
+  line-height: 0.95;
+  white-space: nowrap;
+}
+
+.offer__body {
+  padding: clamp(2rem, 4vw, 3rem);
+}
+
+.offer__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  line-height: 1.05;
+  margin-bottom: 1.25rem;
+}
+
+.offer__title em {
+  color: var(--gold);
+}
+
+.offer__body p {
+  color: var(--cream-80);
+  max-width: 32em;
+}
+
+.offer__price {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.offer__amount {
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--gold);
+}
+
+@media (max-width: 640px) {
+  .offer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .offer__time {
+    border-right: 0;
+    border-bottom: 1px solid var(--gold-20);
+  }
+}
+
+/* ---------- Kategori med bild ---------- */
+
+.menu-section__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(200px, 30%, 300px);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.menu-section__figure {
+  position: sticky;
+  top: calc(var(--header-h) + 3rem);
+  margin-top: 2.5rem;
+  margin-left: 16px;
+}
+
+@media (max-width: 760px) {
+  .menu-section__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .menu-section__figure {
+    position: static;
+    order: -1;
+    margin-top: 2.25rem;
+  }
+  .menu-section__figure .frame__img {
+    aspect-ratio: 16 / 10 !important;
+  }
+}
+
+/* ---------- Provningsmenyn med bild ---------- */
+
+.tasting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 14px;
+}
+
+.tasting__media {
+  position: relative;
+  min-height: 320px;
+  overflow: hidden;
+}
+
+.tasting__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% center;
+  filter: brightness(0.9) saturate(0.95);
+}
+
+@media (max-width: 760px) {
+  .tasting {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tasting__media {
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* ---------- Afterwork med bild bakom tiden ---------- */
+
+.offer {
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+}
+
+.offer__time {
+  min-height: 340px;
+  justify-content: flex-end;
+  background:
+    linear-gradient(180deg, rgba(14, 11, 9, 0.25) 0%, rgba(14, 11, 9, 0.85) 100%),
+    url('/images/afterwork.jpg') center / cover no-repeat;
+}
+
+@media (max-width: 640px) {
+  .offer__time {
+    min-height: 260px;
+  }
+}
