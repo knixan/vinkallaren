@@ -1,0 +1,136 @@
+/* ==========================================================================
+   Vinflaskan som häller när man scrollar (startsidan)
+   ========================================================================== */
+
+.pour {
+  --pour-w: 2.2px;
+  --pour-wine: #6e2230;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  z-index: 40; /* under sidhuvudet (50) och filmkornet (100) */
+  pointer-events: none;
+}
+
+.pour__bottle,
+.pour__glass {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+}
+
+.pour__bottle {
+  transform-origin: 0 0; /* origo är handens grepp, där speglingen sker */
+  animation: fade-in 1.6s var(--ease) 1.2s both;
+}
+
+/* Guldlinjerna, samma tjocklek som sajtens övriga hairlines */
+.pour__lines path,
+.pour__lines rect,
+.pour__lines ellipse {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke; /* alltid 1 px, hur mycket teckningen än skalas */
+}
+
+/* Fingrarna: tjocka streck med guldkant, skalas med teckningen */
+.pour__lines .pour__tube {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: none;
+}
+
+.pour__lines path[fill] {
+  fill: var(--ink);
+}
+
+.pour__lines .pour__shine {
+  stroke: var(--gold-40);
+}
+
+/* ---------- Vinet ---------- */
+
+.pour__bottle-wine,
+.pour__glass-wine {
+  fill: var(--pour-wine);
+}
+
+.pour__bottle-surface {
+  fill: #9b3a49;
+}
+
+.pour__arc {
+  fill: none;
+  stroke: var(--pour-wine);
+  stroke-width: var(--pour-w);
+  stroke-linecap: round;
+  transition: opacity 0.3s var(--ease);
+}
+
+.pour__stream {
+  position: absolute;
+  width: var(--pour-w);
+  margin-left: calc(var(--pour-w) / -2);
+  border-radius: 0 0 999px 999px;
+  overflow: hidden;
+  background: linear-gradient(90deg, var(--wine-deep), #8a2c3c 38%, var(--pour-wine) 70%, var(--wine-deep));
+  box-shadow: 0 0 8px rgba(84, 29, 38, 0.55);
+}
+
+/* Svaga ljusband som glider nedåt och ger känslan av att det flödar */
+.pour__stream::before {
+  content: '';
+  position: absolute;
+  inset: -48px 0 0;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0 20px,
+    rgba(255, 214, 200, 0.18) 20px 23px,
+    transparent 23px 48px
+  );
+  animation: pour-flow 0.42s linear infinite;
+}
+
+@keyframes pour-flow {
+  to {
+    transform: translateY(48px);
+  }
+}
+
+/* Ringar på vinytan i glaset medan strålen träffar */
+.pour__ripple ellipse {
+  fill: none;
+  stroke: #b04a5a;
+  stroke-width: 0.8;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pour__ripple.is-on ellipse {
+  animation: pour-ripple 0.7s var(--ease-out) infinite;
+}
+
+@keyframes pour-ripple {
+  from {
+    opacity: 0.9;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2);
+  }
+}
+
+/* Prototyp: bara på breda skärmar, där strålen får plats i marginalen */
+@media (max-width: 1099px) {
+  .pour {
+    display: none;
+  }
+}

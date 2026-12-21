@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useRoute } from './router.jsx'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
+import WinePour from './components/WinePour.jsx'
 import Start from './pages/Start.jsx'
 import Meny from './pages/Meny.jsx'
 import OmOss from './pages/OmOss.jsx'
@@ -30,6 +31,7 @@ export default function App() {
         <Page />
       </main>
       <Footer />
+      {path === '/' && <WinePour />}
     </>
   )
 }
