@@ -66,7 +66,12 @@ export default function Footer() {
 
         <div className="site-footer__bottom">
           <span>© {new Date().getFullYear()} Vinkällaren Vadstena</span>
-          <span>Konceptdesign · Foton: Magnific</span>
+          <span>
+            Fiktiv verksamhet · Designkoncept av Josefine Eriksson,{' '}
+            <a href="https://kodochdesign.se" target="_blank" rel="noopener">
+              <span className="link-line">Kod och design</span>
+            </a>
+          </span>
         </div>
       </div>
     </footer>
